@@ -1,0 +1,89 @@
+@use "../abstracts" as t;
+
+.site-footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--rule);
+  background: var(--footer);
+
+  &__inner {
+    @include t.container;
+    padding-block: 3rem;
+
+    @include t.up(md) {
+      padding-block: 4rem;
+    }
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  &__cta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1.1;
+
+    &:hover {
+      color: var(--primary);
+    }
+
+    @include t.up(md) {
+      font-size: 3rem;
+    }
+
+    .icon {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+
+    @include t.up(md) {
+      flex-direction: row;
+    }
+  }
+
+  &__meta {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+
+    .sep {
+      margin-inline: 0.5rem;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+  }
+}

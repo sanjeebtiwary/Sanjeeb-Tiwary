@@ -1,0 +1,50 @@
+@use "../abstracts" as t;
+
+.banner {
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1rem;
+  color: var(--pastel-ink);
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+
+    @include t.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    @include t.up(md) {
+      font-size: 1rem;
+    }
+
+    &::after {
+      content: "";
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 9999px;
+      background: t.tint("pastel-ink", 40%);
+    }
+  }
+}

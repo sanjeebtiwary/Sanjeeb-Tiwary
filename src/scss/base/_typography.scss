@@ -1,0 +1,30 @@
+// Typography helpers.
+@use "../abstracts" as t;
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.link-primary {
+  color: var(--primary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

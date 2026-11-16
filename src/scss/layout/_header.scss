@@ -1,0 +1,97 @@
+// Site header and brand.
+@use "../abstracts" as t;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page__main {
+  flex: 1;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--rule);
+  background: var(--nav-surface);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &[data-translucent="true"] {
+    background: var(--nav-glass);
+    box-shadow: var(--shadow-nav);
+  }
+
+  &__inner {
+    @include t.container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__menu-btn {
+    @include t.up(xl) {
+      display: none;
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+
+  &__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background: var(--lilac);
+    color: var(--pastel-ink);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 500;
+
+    span {
+      opacity: 0.6;
+    }
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+
+    @include t.up(lg) {
+      font-size: 1.125rem;
+    }
+  }
+
+  &__role {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+}

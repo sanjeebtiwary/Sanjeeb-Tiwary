@@ -1,0 +1,45 @@
+// -----------------------------------------------------------------------------
+// Sanjeeb Tiwary — portfolio styles (7-1 architecture).
+// Compile with:  npm run build:css      (writes src/css/main.css)
+// -----------------------------------------------------------------------------
+
+// 1. Vendors
+@use "vendors/normalize";
+
+// 2. Themes (colour tokens as CSS custom properties)
+@use "themes/light";
+@use "themes/dark";
+
+// 3. Base
+@use "base/reset";
+@use "base/global";
+@use "base/typography";
+@use "base/animations";
+
+// 4. Layout
+@use "layout/grid";
+@use "layout/header";
+@use "layout/footer";
+@use "layout/sidebar";
+@use "layout/page-header";
+
+// 5. Components
+@use "components/buttons";
+@use "components/navbar";
+@use "components/modal";
+@use "components/cards";
+@use "components/forms";
+@use "components/tags";
+@use "components/filters";
+@use "components/marquee";
+@use "components/loader";
+@use "components/states";
+
+// 6. Pages
+@use "pages/home";
+@use "pages/about";
+@use "pages/experience";
+@use "pages/research";
+@use "pages/reading";
+@use "pages/cv";
+@use "pages/contact";

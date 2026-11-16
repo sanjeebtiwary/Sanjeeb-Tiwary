@@ -1,0 +1,5 @@
+// One import for every partial:  @use "../abstracts" as t;
+@forward "variables";
+@forward "functions";
+@forward "mixins";
+@forward "placeholders";

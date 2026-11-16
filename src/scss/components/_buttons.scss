@@ -1,0 +1,117 @@
+// Buttons.
+@use "../abstracts" as t;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  &:hover {
+    background: t.tint("primary", 90%);
+  }
+
+  &--outline {
+    border: 1px solid var(--input);
+    background: var(--background);
+    color: var(--foreground);
+
+    &:hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+  }
+
+  &--secondary {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+
+    &:hover {
+      background: t.tint("secondary", 80%);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+  }
+
+  &--sm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  &--lg {
+    height: 3rem;
+    padding: 0 1.5rem;
+  }
+
+  // Filter chips keep a comfortable 44px touch target.
+  &--chip {
+    height: 2.75rem;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+
+    .count {
+      margin-left: 0.25rem;
+      color: var(--muted-foreground);
+    }
+  }
+
+  &--wrap {
+    height: auto;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-block: 0.75rem;
+    justify-content: flex-start;
+    white-space: normal;
+    text-align: left;
+  }
+
+  &--fit {
+    width: fit-content;
+  }
+
+  &--bleed-left {
+    margin-left: -0.75rem;
+  }
+
+  &[aria-current="true"],
+  &.is-active {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  color: inherit;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}

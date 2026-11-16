@@ -1,0 +1,16 @@
+{
+  "name": "sanjeeb-tiwary-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio site: plain HTML, SCSS compiled to CSS, and vanilla JavaScript.",
+  "scripts": {
+    "build:css": "sass --style=compressed --source-map src/scss/main.scss src/css/main.css",
+    "watch:css": "sass --watch --source-map src/scss/main.scss src/css/main.css",
+    "start": "npx http-server . -p 8080 -c-1",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "sass": "^1.80.0"
+  }
+}

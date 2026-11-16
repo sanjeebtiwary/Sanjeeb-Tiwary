@@ -1,0 +1,82 @@
+@use "../abstracts" as t;
+
+// Non-blocking page loader: never intercepts pointer events or hides content
+// for longer than the page actually takes to load.
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+
+  &__veil {
+    position: absolute;
+    inset: 0;
+    background: t.tint("background", 55%);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    animation: fade-in 0.25s ease-out both;
+  }
+
+  &__bar {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.25rem;
+    overflow: hidden;
+    background: var(--muted);
+  }
+
+  &__track {
+    width: 33.333%;
+    height: 100%;
+    background: var(--primary);
+    animation: loading-track 1.4s ease-in-out infinite;
+  }
+
+  &__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: calc(var(--radius) + 2px);
+    background: t.tint("card", 90%);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-reading);
+    font-size: 0.875rem;
+    font-weight: 500;
+    animation: loader-card-in 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  &__spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+    animation: loading-spin 1s linear infinite;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include t.reduced-motion {
+    &__track,
+    &__spinner,
+    &__veil,
+    &__card {
+      animation: none !important;
+    }
+
+    &__track {
+      width: 100%;
+    }
+  }
+}

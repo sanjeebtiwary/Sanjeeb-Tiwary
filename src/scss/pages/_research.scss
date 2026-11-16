@@ -1,0 +1,8 @@
+// Research page.
+@use "../abstracts" as t;
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
