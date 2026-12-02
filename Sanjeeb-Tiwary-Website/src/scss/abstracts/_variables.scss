@@ -1,0 +1,17 @@
+// -----------------------------------------------------------------------------
+// Variables: fonts, breakpoints and layout constants shared by every partial.
+// Colours live in themes/ (light and dark) so they can swap at runtime.
+// -----------------------------------------------------------------------------
+$font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+$breakpoints: (
+  sm: 40rem,
+  md: 48rem,
+  lg: 64rem,
+  xl: 80rem,
+);
+
+$container: 80rem;
+$header-offset: 7rem; // sticky header height + breathing room, for scroll-margin

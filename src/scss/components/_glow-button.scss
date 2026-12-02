@@ -1,0 +1,82 @@
+// From Uiverse.io by shivam_7937 - https://uiverse.io/shivam_7937/lucky-bobcat-47
+// MIT License, Copyright (c) shivam_7937 (Shivam )
+//
+// Call-to-action button with a blurred rainbow aura. Converted from Tailwind
+// utilities to SCSS; the colours are fixed (not theme tokens) on purpose, so the
+// button looks the same in light and dark mode. The aura is kept at a gentle
+// 40% (75% on hover) so it accents the button without shouting. Built by ui.glowBtn().
+@use "../abstracts" as t;
+
+.glow-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  // Rainbow glow behind the button: slow fade out, quick fade in on hover.
+  &__aura {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    background: linear-gradient(to right, #6366f1, #ec4899, #facc15);
+    opacity: 0.4;
+    filter: blur(16px);
+    transition: opacity 1s;
+    pointer-events: none;
+  }
+
+  &:hover &__aura {
+    opacity: 0.75;
+    transition-duration: 0.2s;
+  }
+
+  &__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 2rem;
+    border-radius: 0.75rem;
+    background: #111827;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background: #1f2937;
+      box-shadow: 0 10px 15px -3px rgba(75, 85, 99, 0.3), 0 4px 6px -4px rgba(75, 85, 99, 0.3);
+      transform: translateY(-0.125rem);
+    }
+  }
+
+  // Arrow: the shaft draws in and the head slides forward on hover.
+  &__arrow {
+    width: 10px;
+    height: 10px;
+    margin: 0.125rem -0.25rem 0 0.5rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+
+  &__shaft,
+  &__head {
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__shaft {
+    opacity: 0;
+  }
+
+  &__btn:hover &__shaft {
+    opacity: 1;
+  }
+
+  &__btn:hover &__head {
+    transform: translateX(3px);
+  }
+}

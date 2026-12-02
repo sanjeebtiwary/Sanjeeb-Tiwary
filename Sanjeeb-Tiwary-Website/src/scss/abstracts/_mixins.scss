@@ -1,0 +1,41 @@
+// -----------------------------------------------------------------------------
+// Mixins
+// -----------------------------------------------------------------------------
+@use "sass:map";
+@use "variables" as v;
+
+@mixin up($bp) {
+  @media (min-width: map.get(v.$breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin below($bp) {
+  @media (max-width: calc(#{map.get(v.$breakpoints, $bp)} - 0.0625rem)) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: v.$container;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @include up(md) {
+    padding-inline: 2rem;
+  }
+}
+
+// Writes a map of colour tokens out as CSS custom properties.
+@mixin emit-tokens($tokens) {
+  @each $name, $value in $tokens {
+    --#{$name}: #{$value};
+  }
+}

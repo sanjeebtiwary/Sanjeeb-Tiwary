@@ -1,0 +1,18 @@
+// Sticky sidebar of the reading pages. The list inside is the Hook Sidebar
+// component (components/_hook-sidebar.scss).
+@use "../abstracts" as t;
+
+.reading-toc {
+  min-width: 0;
+
+  .hook-sidebar {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+
+    @include t.up(lg) {
+      position: sticky;
+      top: 7rem;
+      border-bottom: 0;
+    }
+  }
+}

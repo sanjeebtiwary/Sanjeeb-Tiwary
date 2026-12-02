@@ -44,6 +44,10 @@
     flex-shrink: 0;
     align-items: center;
     gap: 0.5rem;
+
+    .sky-switch {
+      --toggle-size: 12px; // 67 x 30px, sits in the 40px header controls
+    }
   }
 
   &__menu-btn {

@@ -1,0 +1,153 @@
+// From Uiverse.io by csemszepp - https://uiverse.io/csemszepp/curly-parrot-90
+// MIT License, Copyright (c) https://codepen.io/jkantner/pen/eYPYppR
+//
+// Day/night switch used for the theme toggle (see js/modules/theme.js).
+// Adapted from plain CSS: classes are scoped under .theme-switch, the
+// container/page-colour rules were dropped (the site themes itself), and the
+// size is set by font-size because every dimension is in em.
+@use "../abstracts" as t;
+
+.theme-switch {
+  --switch-hue: 223;
+  --switch-dur: 0.3s;
+  --switch-in: cubic-bezier(0.76, 0.05, 0.86, 0.06);
+  --switch-out: cubic-bezier(0.05, 0.76, 0.06, 0.86);
+  --switch-ease: cubic-bezier(0.76, 0.05, 0.24, 0.95);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem;
+  font-size: 1rem; // switch is 3em x 1.5em
+  line-height: 1.5;
+  cursor: pointer;
+
+  &__input,
+  &__icon {
+    display: block;
+  }
+
+  &__icon {
+    position: absolute;
+    top: calc(0.5rem + 0.375em);
+    right: calc(0.5rem + 0.375em);
+    width: 0.75em;
+    height: 0.75em;
+    pointer-events: none;
+    transition: opacity calc(var(--switch-dur) / 2), transform calc(var(--switch-dur) / 2);
+
+    polyline {
+      transition: stroke-dashoffset calc(var(--switch-dur) / 2);
+    }
+
+    &--light,
+    &--light polyline {
+      transition-delay: calc(var(--switch-dur) / 2);
+      transition-timing-function: var(--switch-out);
+    }
+
+    &--dark {
+      opacity: 0;
+      transform: translateX(-0.75em) rotate(30deg) scale(0.75);
+      transition-timing-function: var(--switch-in);
+    }
+  }
+
+  &__input {
+    position: relative;
+    width: 3em;
+    height: 1.5em;
+    margin: 0;
+    border-radius: 0.75em;
+    background-color: hsl(210, 90%, 70%);
+    box-shadow: 0 0 0 0.125em hsla(var(--switch-hue), 90%, 50%, 0),
+      0.125em 0.125em 0.25em hsla(var(--switch-hue), 90%, 10%, 0.2);
+    outline: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--switch-dur) var(--switch-ease), box-shadow 0.15s linear;
+
+    &:focus-visible {
+      outline: transparent; // the ring below replaces the global outline
+      box-shadow: 0 0 0 0.125em hsl(var(--switch-hue), 90%, 50%),
+        0.125em 0.125em 0.25em hsla(var(--switch-hue), 90%, 10%, 0.2);
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      position: absolute;
+    }
+
+    // sky glow
+    &::before {
+      inset: 0;
+      border-radius: inherit;
+      background-color: hsl(50, 90%, 50%);
+      -webkit-mask-image: linear-gradient(120deg, hsl(0, 0%, 0%) 20%, hsla(0, 0%, 0%, 0) 80%);
+      mask-image: linear-gradient(120deg, hsl(0, 0%, 0%) 20%, hsla(0, 0%, 0%, 0) 80%);
+      transition: background-color var(--switch-dur) var(--switch-ease);
+    }
+
+    // sun / moon knob
+    &::after {
+      top: 0.125em;
+      left: 0.125em;
+      z-index: 1;
+      width: 1.25em;
+      height: 1.25em;
+      border-radius: 50%;
+      background-color: hsl(0, 0%, 100%);
+      box-shadow: 0.05em 0.05em 0.05em hsla(var(--switch-hue), 90%, 10%, 0.1);
+      transition: background-color var(--switch-dur) var(--switch-ease), transform var(--switch-dur) var(--switch-ease);
+    }
+
+    &:checked {
+      background-color: hsl(290, 90%, 40%);
+
+      &::before {
+        background-color: hsl(220, 90%, 40%);
+      }
+
+      &::after {
+        background-color: hsl(0, 0%, 0%);
+        transform: translateX(1.5em);
+      }
+
+      ~ .theme-switch__icon--light,
+      ~ .theme-switch__icon--light polyline {
+        transition-delay: 0s;
+        transition-timing-function: var(--switch-in);
+      }
+
+      ~ .theme-switch__icon--light {
+        opacity: 0;
+        transform: translateX(-0.75em) rotate(-30deg) scale(0.75);
+
+        polyline {
+          stroke-dashoffset: 1.5;
+        }
+      }
+
+      ~ .theme-switch__icon--dark {
+        opacity: 1;
+        transform: translateX(-1.5em);
+        transition-delay: calc(var(--switch-dur) / 2);
+        transition-timing-function: var(--switch-out);
+      }
+    }
+  }
+
+  // Screen-reader label (the visible state is the switch itself).
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

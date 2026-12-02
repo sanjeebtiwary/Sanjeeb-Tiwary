@@ -1,0 +1,57 @@
+// From Uiverse.io by barisdogansutcu - https://uiverse.io/barisdogansutcu/black-duck-67
+// MIT License, Copyright (c) barisdogansutcu (Barış Doğan Sütçü)
+//
+// Soft "neumorphic" pill link with a bolt icon, built by ui.neoBtn(). The
+// original is a light-only look; the dark block below keeps the same raised
+// shape with colours that work on the dark theme.
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px 16px 28px;
+  border: 2px solid rgba(255, 255, 255, 0.333);
+  border-radius: 40px;
+  background-color: #e0e8ef;
+  box-shadow: -4px -2px 16px 0 #fff, 4px 2px 16px 0 rgb(95 157 231 / 48%);
+  color: #7e97b8;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(0, 0) rotate(0deg);
+  transition: 0.2s;
+
+  &:hover {
+    background-color: #e5edf5;
+    box-shadow: -2px -1px 8px 0 #fff, 2px 1px 8px 0 rgb(95 157 231 / 48%);
+    color: #516d91;
+  }
+
+  &:active {
+    box-shadow: none;
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+:root.dark .neo-btn {
+  border-color: rgba(255, 255, 255, 0.06);
+  background-color: #232a35;
+  box-shadow: -4px -2px 16px 0 rgba(255, 255, 255, 0.04), 4px 2px 16px 0 rgba(0, 0, 0, 0.45);
+  color: #8aa4c8;
+
+  &:hover {
+    background-color: #29313e;
+    box-shadow: -2px -1px 8px 0 rgba(255, 255, 255, 0.04), 2px 1px 8px 0 rgba(0, 0, 0, 0.45);
+    color: #b4c8e4;
+  }
+
+  &:active {
+    box-shadow: none;
+  }
+}

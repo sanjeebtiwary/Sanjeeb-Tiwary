@@ -1,0 +1,9 @@
+// -----------------------------------------------------------------------------
+// Functions
+// -----------------------------------------------------------------------------
+@use "sass:string";
+
+// "Transparent version of a colour token": replaces Tailwind's `bg-muted/60` etc.
+@function tint($token, $percent) {
+  @return string.unquote("color-mix(in oklab, var(--#{$token}) #{$percent}, transparent)");
+}

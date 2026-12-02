@@ -45,14 +45,14 @@
       description: "Contact Sanjeeb Tiwary about machine learning, computer vision or Generative AI engineering roles and research collaborations.",
     });
     return [
-      ui.pageHeader({ index: "07", eyebrow: "Contact", title: "Say hello.", intro: "Open to ML engineering roles, applied AI projects and research collaborations." }),
+      ui.pageHeader({ index: "07", eyebrow: "Contact", title: "Say hello.", pattern: "glow", intro: "Open to ML engineering roles, applied AI projects and research collaborations." }),
       ui.section("Email", [
         h("a", { class: "email-link", href: "mailto:" + p.email, text: p.email }),
-        h("div", { class: "stack--mt" }, ui.btn("mailto:" + p.email + "?subject=Hello%20Sanjeeb", "Write an email", { size: "lg", iconBefore: "mail" })),
+        h("div", { class: "stack--mt" }, ui.glowBtn("mailto:" + p.email + "?subject=Hello%20Sanjeeb", "Write an email")),
       ]),
       ui.section("Send a message", contactForm()),
       ui.section("Elsewhere", h("ul", { class: "elsewhere" }, d.links.map(function (l, i) {
-        return h("li", { class: "tone-" + tones[i % 4] }, h("a", { href: l.href, target: "_blank", rel: "noopener noreferrer" }, h("span", { text: l.label }), Site.icon("arrow-up-right")));
+        return h("li", { class: "corner-card tone-" + tones[i % 4] }, h("a", { href: l.href, target: "_blank", rel: "noopener noreferrer" }, h("span", { text: l.label }), Site.icon("arrow-up-right")));
       }))),
     ];
   });

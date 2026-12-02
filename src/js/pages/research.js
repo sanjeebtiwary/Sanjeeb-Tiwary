@@ -70,6 +70,6 @@
 
     draw();
     Site.enhanceFilters(wrapper, draw);
-    return [ui.pageHeader({ index: "05", eyebrow: "Research", title: "Research & curiosity.", intro: "Peer-reviewed work and public datasets on stroke prediction, environmental modelling, and crowd analysis." }), wrapper];
+    return [ui.pageHeader({ index: "05", eyebrow: "Research", title: "Research & curiosity.", pattern: "glow", intro: "Peer-reviewed work and public datasets on stroke prediction, environmental modelling, and crowd analysis." }), wrapper];
   });
 })(window);

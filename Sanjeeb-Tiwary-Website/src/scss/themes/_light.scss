@@ -1,0 +1,53 @@
+// Light theme (default). Dark overrides live in _dark.scss.
+@use "../abstracts" as t;
+
+$tokens: (
+  "background": oklch(0.987 0.003 285),
+  "foreground": oklch(0.27 0.015 285),
+  "card": oklch(1 0 0),
+  "primary": oklch(0.35 0.028 285),
+  "primary-foreground": oklch(0.99 0.002 285),
+  "secondary": oklch(0.934 0.033 295),
+  "secondary-foreground": oklch(0.27 0.015 285),
+  "muted": oklch(0.959 0.009 285),
+  "muted-foreground": oklch(0.49 0.017 285),
+  "accent": oklch(0.934 0.033 295),
+  "accent-foreground": oklch(0.27 0.015 285),
+  "destructive": oklch(0.55 0.2 27),
+  "border": oklch(0.886 0.011 285),
+  "ring": oklch(0.59 0.09 295),
+  "lilac": oklch(0.903 0.048 295),
+  "lilac-hover": oklch(0.863 0.062 295),
+  "mint": oklch(0.924 0.039 165),
+  "blush": oklch(0.935 0.035 10),
+  "sky": oklch(0.927 0.039 235),
+  "pastel-ink": oklch(0.32 0.03 285),
+  "hero-ink": oklch(0.29 0.022 285),
+  "hero-muted": oklch(0.45 0.025 285),
+  "hero-surface": oklch(0.955 0.02 295),
+  "footer": oklch(0.945 0.017 285),
+        "lavender": oklch(0.30 0.043 295),
+        "sage": oklch(0.30 0.043 145),
+        "peach": oklch(0.33 0.048 55),
+        "ice-blue": oklch(0.30 0.044 235),
+        "rose": oklch(0.33 0.048 15),
+        "butter": oklch(0.34 0.050 90),
+        "aqua": oklch(0.30 0.043 185),
+        "periwinkle": oklch(0.30 0.045 265),
+);
+
+:root {
+  @include t.emit-tokens($tokens);
+
+  --cover-ink: var(--hero-ink);
+  --cover-muted: var(--hero-muted);
+  --cover-surface: var(--hero-surface);
+  --cover-overlay: transparent;
+
+  --shadow-reading: 0 8px 30px #{t.tint("foreground", 6%)};
+  --shadow-nav: 0 4px 20px #{t.tint("foreground", 5%)};
+  --nav-surface: #{t.tint("background", 95%)};
+  --nav-glass: #{t.tint("background", 72%)};
+
+  color-scheme: light;
+}

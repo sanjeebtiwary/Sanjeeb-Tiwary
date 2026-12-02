@@ -1,0 +1,186 @@
+// Decorative background patterns. Each one is a utility class that can be put
+// on any block; content inside keeps its own stacking (they use isolation +
+// negative z-index pseudo-elements, so no wrapper div is needed).
+@use "../abstracts" as t;
+
+// ---- Grid -------------------------------------------------------------------
+// From Uiverse.io by Gautammsharma - https://uiverse.io/Gautammsharma/perfect-insect-42
+// MIT License, Copyright (c) Gautammsharma (Gautam Sharma)
+//
+// Adapted: the fixed slate colours became the theme's border token so the grid
+// follows light/dark, and the wrapper/background layers are now ::before.
+.pattern-grid {
+  --pattern-line: #{t.tint("border", 80%)};
+
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
+    background-size: 20px 30px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+    pointer-events: none;
+  }
+}
+
+// ---- Sunset sky -------------------------------------------------------------
+// From Uiverse.io by mihocsaszilard - https://uiverse.io/mihocsaszilard/bad-snake-37
+// MIT License, Copyright (c) mihocsaszilard (Mihocsa Szilard)
+//
+// The gradient is the published one, kept as the bottom layer. A veil of the
+// page background sits on top so the oranges read as a soft dusk instead of a
+// saturated block; the veil is stronger in dark mode, where the text turns
+// light to match.
+.pattern-sunset {
+  --sky-ink: oklch(0.22 0.02 285);
+  --sky-veil: #{t.tint("background", 45%)};
+
+  background: linear-gradient(var(--sky-veil), var(--sky-veil)),
+    radial-gradient(
+      125% 125% at -2% 101%,
+      rgba(245, 87, 2, 1) 10.5%,
+      rgba(245, 120, 2, 1) 16%,
+      rgba(245, 140, 2, 1) 17.5%,
+      rgba(245, 170, 100, 1) 25%,
+      rgba(238, 174, 202, 1) 40%,
+      rgba(202, 179, 214, 1) 65%,
+      rgba(148, 201, 233, 1) 100%
+    );
+  color: var(--sky-ink);
+
+  .muted,
+  .label-mono {
+    color: inherit;
+  }
+}
+
+:root.dark .pattern-sunset {
+  --sky-ink: oklch(0.95 0.01 270);
+  --sky-veil: #{t.tint("background", 72%)};
+}
+
+// ---- Aurora -----------------------------------------------------------------
+// From Uiverse.io by ariba_9087 - https://uiverse.io/ariba_9087/slimy-newt-42
+// MIT License, Copyright (c) ariba_9087 (Ariba Mansuri)
+//
+// Adapted: the original styled <body> (full-screen flex, overflow hidden),
+// which would break the whole page, so only the .container rules were kept and
+// the pastel base moved onto the element. In dark mode the base follows the
+// theme and the colour layers are dimmed.
+.pattern-aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1)),
+    linear-gradient(135deg, #ffe8f3, #d9f3ff);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: max(200%, 150vmax); // square layers so wide, short blocks stay covered
+    aspect-ratio: 1;
+    background: conic-gradient(from 0deg, #ff9aa2, #ffb7b2, #ffdac1, #e2f0cb, #a2e4ff, #c9afff, #ffb7b2, #ff9aa2);
+    transform: translate(-50%, -50%);
+    animation: aurora-rotate 8s linear infinite;
+    filter: blur(50px);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  &::after {
+    width: max(180%, 135vmax);
+    animation: aurora-rotate-reverse 10s linear infinite;
+    opacity: 0.6;
+  }
+
+  @include t.reduced-motion {
+    &::before,
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+// Calm variant for page sections: same motion, much less colour.
+.pattern-aurora--soft {
+  background: var(--background);
+
+  &::before {
+    opacity: 0.4;
+  }
+
+  &::after {
+    opacity: 0.28;
+  }
+}
+
+:root.dark .pattern-aurora {
+  background: var(--background);
+
+  &::before {
+    opacity: 0.3;
+  }
+
+  &::after {
+    opacity: 0.22;
+  }
+
+  &.pattern-aurora--soft::before {
+    opacity: 0.12;
+  }
+
+  &.pattern-aurora--soft::after {
+    opacity: 0.08;
+  }
+}
+
+@keyframes aurora-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes aurora-rotate-reverse {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+// ---- Glow -------------------------------------------------------------------
+// From Uiverse.io by muhammad_1180 - https://uiverse.io/muhammad_1180/ordinary-fish-9
+// MIT License, Copyright (c) muhammad_1180 (Muhammad Moazam)
+//
+// Adapted: same radial shape and positions, but the centre is transparent (the
+// theme background shows through) and the purple is only --glow-strength of the
+// original, so it works as a soft wash in light and dark.
+.pattern-glow {
+  --glow-strength: 38%;
+
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      125% 125% at 50% 10%,
+      transparent 40%,
+      color-mix(in oklab, #63e var(--glow-strength), transparent) 100%
+    );
+    pointer-events: none;
+  }
+}
+
+:root.dark .pattern-glow {
+  --glow-strength: 30%;
+}

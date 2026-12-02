@@ -1,0 +1,74 @@
+// Empty, error and not-found states.
+@use "../abstracts" as t;
+
+.empty-state {
+  margin-top: 2rem;
+  padding: 2.5rem;
+  border: 1px dashed var(--rule);
+  text-align: center;
+
+  p {
+    font-size: 1.125rem;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--primary);
+    text-decoration: underline;
+  }
+}
+
+.not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 1rem;
+  text-align: center;
+
+  &__inner {
+    max-width: 28rem;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  h2 {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.no-results {
+  padding-block: 2rem;
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .btn {
+    margin-top: 1.25rem;
+  }
+}

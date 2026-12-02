@@ -182,11 +182,19 @@ console.log("Shell");
   doc.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   await new Promise((r) => setTimeout(r, 450));
   check(!doc.querySelector(".drawer") && !doc.body.classList.contains("is-locked") && btn.getAttribute("aria-expanded") === "false", "Escape closes the menu and unlocks scroll");
-  const toggle = doc.querySelector('.site-header__actions button[title*="mode"]');
+  const toggle = doc.querySelector(".site-header__actions .sky-switch__checkbox");
+  check(!!toggle && toggle.getAttribute("role") === "switch" && !toggle.checked, "header sky switch renders as an unchecked role=switch checkbox");
   toggle.click();
-  check(doc.documentElement.classList.contains("dark") && toggle.getAttribute("aria-label") === "Switch to light mode", "theme toggle switches and relabels");
+  check(doc.documentElement.classList.contains("dark") && toggle.checked, "header switch turns dark mode on");
   toggle.click();
-  check(!doc.documentElement.classList.contains("dark"), "theme toggles back");
+  check(!doc.documentElement.classList.contains("dark") && !toggle.checked, "header switch turns it back off");
+  win.Site.theme.set(true, false);
+  check(toggle.checked, "switch follows theme changes made elsewhere");
+  win.Site.theme.set(false, false);
+  check(doc.querySelectorAll(".sky-switch").length === 1, "only one theme switch is on the page");
+  const foot = doc.querySelector(".site-footer__copyright");
+  check(!!foot && foot.textContent.includes(String(new Date().getFullYear())) && foot.textContent.includes("Sanjeeb Tiwary"), "footer shows the copyright line");
+  check(doc.querySelectorAll(".site-footer__inspiration a").length >= 7, "footer credits the Uiverse.io authors");
   const img = doc.querySelector("img.avatar");
   img.dispatchEvent(new win.Event("error"));
   check(!!doc.querySelector(".avatar--fallback"), "missing portrait falls back to initials");
@@ -227,6 +235,29 @@ console.log("Contact form");
   form.dispatchEvent(new win.Event("submit", { bubbles: true, cancelable: true }));
   check(form.elements.email.getAttribute("aria-invalid") === "true" && form.elements.name.getAttribute("aria-invalid") === "false", "invalid email is flagged, valid fields are cleared");
   check(errors.length === 0, "contact page has no script errors");
+}
+
+// ---- 9. Hook Sidebar (project / research "read more" pages) ----------------------
+console.log("Hook Sidebar");
+{
+  const { win, doc, errors } = await load("pages/project.html", "?slug=law-llm");
+  const nav = doc.querySelector("nav.hook-sidebar");
+  const links = [...doc.querySelectorAll(".hook-sidebar__link")];
+  const sections = doc.querySelectorAll(".reading-section").length;
+  check(nav && nav.getAttribute("aria-label") === "On this page" && links.length === sections + 1, "sidebar lists every section plus sources");
+  // jsdom has no layout (every section reports top 0), so only "exactly one active item" is asserted here.
+  check(links.filter((a) => a.getAttribute("aria-current") === "location").length === 1, "exactly one item is marked active on load");
+  check(doc.querySelector(".hook-sidebar__rail--active").classList.contains("is-visible"), "accent rail is drawn");
+  links[2].dispatchEvent(new win.MouseEvent("mouseenter"));
+  check(doc.querySelector(".hook-sidebar__rail--hover").classList.contains("is-visible"), "hover draws the second rail");
+  doc.querySelector(".hook-sidebar__list").dispatchEvent(new win.MouseEvent("mouseleave"));
+  check(!doc.querySelector(".hook-sidebar__rail--hover").classList.contains("is-visible"), "hover rail hides on leave");
+  links[2].dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
+  check(links[2].getAttribute("aria-current") === "location" && links[0].getAttribute("aria-current") === null, "clicking moves the active marker");
+  check(errors.length === 0, "no script errors");
+  const { doc: r } = await load("pages/research-item.html", "?slug=crowd-analysis");
+  check(!!r.querySelector("nav.hook-sidebar"), "research read-more pages use it too");
+  check(!!doc.querySelector('.site-footer__credit a[href="https://www.rareui.com/components/hooksidebar"]'), "footer credits Rare UI with a link");
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");

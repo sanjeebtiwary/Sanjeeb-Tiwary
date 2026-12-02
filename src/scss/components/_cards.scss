@@ -328,3 +328,52 @@
     transform: translate(2px, -2px);
   }
 }
+
+// From Uiverse.io by eslam-hany - https://uiverse.io/eslam-hany/nasty-zebra-54
+// MIT License, Copyright (c) eslam-hany (Eslam Hany)
+//
+// Corner-reveal hover: a quarter-circle in two opposite corners grows to fill
+// the whole card. Put .corner-card on any rounded block; content keeps its own
+// colour and sits above the fill (the original's "HOVER"/"HELLO" text swap was
+// demo copy and is not carried over).
+.corner-card {
+  --corner-fill: rgba(255, 255, 255, 0.45);
+
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 20%;
+    height: 20%;
+    background-color: var(--corner-fill);
+    transition: all 0.5s;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 0;
+    right: 0;
+    border-radius: 0 var(--radius) 0 100%;
+  }
+
+  &::after {
+    bottom: 0;
+    left: 0;
+    border-radius: 0 100% 0 var(--radius);
+  }
+
+  &:hover::before,
+  &:hover::after {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+  }
+}
+
+:root.dark .corner-card {
+  --corner-fill: rgba(255, 255, 255, 0.12);
+}

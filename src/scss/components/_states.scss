@@ -29,6 +29,11 @@
 
   &__inner {
     max-width: 28rem;
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: #{t.tint("card", 72%)};
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 
   h1 {

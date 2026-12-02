@@ -31,6 +31,19 @@
     return a;
   };
 
+  // Call-to-action link with a rainbow aura (Uiverse.io, shivam_7937). The SVG is
+  // hard-coded markup, so html: is safe here.
+  var GLOW_ARROW = '<svg aria-hidden="true" viewBox="0 0 10 10" height="10" width="10" fill="none" class="glow-btn__arrow">' +
+    '<path d="M0 5h7" class="glow-btn__shaft"></path><path d="M1 1l4 4-4 4" class="glow-btn__head"></path></svg>';
+
+  ui.glowBtn = function glowBtn(href, label, o) {
+    o = o || {};
+    var a = h("a", { class: "glow-btn__btn", href: href, "aria-label": o.ariaLabel || null }, label);
+    var holder = h("span", { html: GLOW_ARROW });
+    a.appendChild(holder.firstChild);
+    return h("div", { class: "glow-btn" }, h("div", { class: "glow-btn__aura", "aria-hidden": "true" }), a);
+  };
+
   ui.tag = function tag(text) { return h("span", { class: "tag", text: text }); };
   ui.tags = function tags(list) { return h("div", { class: "tag-list" }, list.map(ui.tag)); };
 
@@ -49,7 +62,7 @@
 
   ui.pageHeader = function pageHeader(o) {
     var art = Site.art.page[o.index];
-    return h("section", { class: "page-header" },
+    return h("section", { class: "page-header pattern-" + (o.pattern || "grid") },
       h("div", { class: "page-header__inner" },
         h("p", { class: "page-header__eyebrow label-mono" }, h("span", { class: "page-header__index", text: o.index }), o.eyebrow),
         h("div", { class: "page-header__row" },

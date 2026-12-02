@@ -1,0 +1,45 @@
+// Dark theme: applied when <html> has the `dark` class (see js/modules/theme.js).
+@use "../abstracts" as t;
+
+$tokens: (
+  "background": oklch(0.18 0.004 270),
+  "foreground": oklch(0.945 0.005 250),
+  "card": oklch(0.245 0.007 270),
+  "primary": oklch(0.84 0.07 175),
+  "primary-foreground": oklch(0.2 0.025 175),
+  "secondary": oklch(0.31 0.028 295),
+  "secondary-foreground": oklch(0.945 0.005 250),
+  "muted": oklch(0.255 0.008 270),
+  "muted-foreground": oklch(0.76 0.013 250),
+  "accent": oklch(0.31 0.025 175),
+  "accent-foreground": oklch(0.945 0.005 250),
+  "destructive": oklch(0.72 0.17 25),
+  "border": oklch(0.37 0.015 270),
+  "ring": oklch(0.84 0.07 175),
+  "footer": oklch(0.225 0.006 270),
+  "lilac": oklch(0.33 0.052 295),
+  "lilac-hover": oklch(0.39 0.06 295),
+  "mint": oklch(0.3 0.043 175),
+  "blush": oklch(0.33 0.048 15),
+  "sky": oklch(0.32 0.044 235),
+  "pastel-ink": oklch(0.93 0.016 270),
+  "lavender": oklch(0.30 0.043 295),
+  "sage": oklch(0.30 0.043 145),
+  "peach": oklch(0.33 0.048 55),
+  "ice-blue": oklch(0.30 0.044 235),
+  "rose": oklch(0.33 0.048 15),
+  "butter": oklch(0.34 0.050 90),
+  "aqua": oklch(0.30 0.043 185),
+  "periwinkle": oklch(0.30 0.045 265),
+);
+
+:root.dark {
+  @include t.emit-tokens($tokens);
+
+  --cover-ink: var(--foreground);
+  --cover-muted: oklch(0.82 0.018 250);
+  --cover-surface: var(--background);
+  --cover-overlay: #{t.tint("background", 72%)};
+
+  color-scheme: dark;
+}

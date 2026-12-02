@@ -41,19 +41,18 @@
       h("div", { class: "home-cover__inner" },
         h("div", { class: "home-cover__copy fade-up" },
           h("div", { class: "home-cover__who" },
-            ui.photo({ className: "avatar", alt: "Portrait of " + p.name, width: 80, height: 80 }),
             h("p", {}, "Machine Learning Engineer", h("small", { text: p.location }))),
           h("h1", { class: "home-cover__title" }, "Sanjeeb", h("br"), "Tiwary", h("span", { text: "." })),
           h("p", { class: "home-cover__lead", text: "Computer Vision & Generative AI" }),
           h("p", { class: "home-cover__focus", text: p.focus }),
           h("div", { class: "home-cover__actions" },
-            ui.btn(Site.link("projects.html"), "Explore my work", { variant: "secondary", size: "lg", icon: "arrow-up-right" }),
+            ui.glowBtn(Site.link("projects.html"), "Explore my work"),
             ui.btn(Site.link("cv.html"), "View CV", { variant: "outline", size: "lg", icon: "arrow-right" })))));
 
     var work = h("section", { class: "block", id: "selected-work", style: "scroll-margin-top:6rem" },
       h("div", { class: "block__head" },
         h("div", {}, h("p", { class: "block__eyebrow label-mono", text: "01 / Selected work" }), h("h2", { class: "block__title", text: "Ideas into applications." })),
-        ui.btn(Site.link("projects.html"), "All projects", { variant: "ghost", icon: "arrow-up-right" })),
+        ui.btn(Site.link("projects.html"), "All projects", { variant: "outline", icon: "arrow-up-right" })),
       h("ul", { class: "work-grid" }, featured.map(function (proj, i) {
         return h("li", {},
           h("a", { class: "work-card", href: Site.url.project(proj.slug) },
@@ -68,7 +67,7 @@
             h("span", { class: "work-card__more" }, "Read more", Site.icon("arrow-right"))));
       })));
 
-    var toolkit = h("section", { class: "toolkit" },
+    var toolkit = h("section", { class: "toolkit pattern-glow" },
       h("div", { class: "block" },
         h("div", { style: "margin-bottom:2rem" },
           h("p", { class: "block__eyebrow label-mono", text: "02 / My toolkit" }),
@@ -82,7 +81,7 @@
             h("p", { text: skill.items.slice(0, 5).join(" · ") }));
         }))));
 
-    var teaser = pub ? h("section", { class: "research-teaser" },
+    var teaserBlock = pub ? h("section", { class: "research-teaser" },
       h("img", { src: Site.art.project["brain-stroke-prediction"], alt: "Brain-stroke prediction research illustration", width: 1200, height: 800, loading: "lazy", decoding: "async" }),
       h("div", {},
         h("p", { class: "label-mono muted", text: "03 / Beyond the code" }),
@@ -91,6 +90,9 @@
         h("a", { class: "research-teaser__link", href: Site.url.research(pub.slug) }, pub.title + " ↗"),
         ui.btn(Site.url.research(pub.slug), "Read more", { variant: "outline", icon: "arrow-up-right" }))) : null;
 
-    return [hero, ui.banner(["Machine Learning", "Computer Vision", "Generative AI", "RAG Systems", "MLOps", "Python", "PyTorch", "FastAPI"]), work, toolkit, teaser];
+    var teaser = teaserBlock ? h("div", { class: "pattern-aurora pattern-aurora--soft" }, teaserBlock) : null;
+    var workWrap = h("div", { class: "pattern-grid" }, work);
+
+    return [hero, ui.banner(["Machine Learning", "Computer Vision", "Generative AI", "RAG Systems", "MLOps", "Python", "PyTorch", "FastAPI"]), workWrap, toolkit, teaser];
   });
 })(window);

@@ -51,13 +51,15 @@
         h("img", { src: image, alt: "Illustrative artwork for " + item.title, width: 1536, height: 1024, decoding: "async" }),
         h("figcaption", { text: "Illustrative artwork · not a project screenshot or experimental result" })) : null);
 
-    var toc = h("aside", { class: "reading-toc" },
-      h("nav", { "aria-label": "On this page" },
-        h("p", { class: "reading-toc__label label-mono", text: "On this page" }),
-        h("ol", {}, reading.sections.map(function (s, i) {
-          return h("li", {}, h("a", { href: "#section-" + s.id }, h("span", { text: String(i + 1).padStart(2, "0") }), s.title));
-        })),
-        h("a", { class: "reading-toc__sources", href: "#sources" }, Site.icon("file-text"), "Sources & references")));
+    // "On this page" navigation: the Hook Sidebar rail follows the section being read.
+    var sidebar = Site.hookSidebar.create({
+      label: "On this page",
+      items: reading.sections.map(function (s) {
+        return { label: s.title, href: "#section-" + s.id, id: "section-" + s.id };
+      }).concat([{ label: "Sources & references", href: "#sources", id: "sources", icon: "file-text" }]),
+    });
+    document.addEventListener("sitemounted", sidebar.init, { once: true });
+    var toc = h("aside", { class: "reading-toc" }, sidebar.el);
 
     var sections = reading.sections.map(function (s) {
       var prose = h("div", { class: "reading-prose" });

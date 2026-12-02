@@ -4,12 +4,47 @@
   var Site = global.Site, h = Site.h, d = Site.data, ui = Site.ui;
 
   var principles = [
-    ["Grounded outputs", "LLM answers should be traceable to retrieved context, not guesses.", "lilac"],
-    ["Evaluate first", "Models are judged on measured results before they reach users.", "mint"],
-    ["Ship as services", "Models become useful when wrapped in reliable, documented APIs.", "blush"],
-    ["Honest data", "Careful preprocessing and evaluation over headline metrics.", "sky"],
+    [
+      "Grounded outputs",
+      "LLM answers should be traceable to retrieved context, not guesses.",
+      "lavender"
+    ],
+    [
+      "Evaluate first",
+      "Models are judged on measured results before they reach users.",
+      "sage"
+    ],
+    [
+      "Ship as services",
+      "Models become useful when wrapped in reliable, documented APIs.",
+      "peach"
+    ],
+    [
+      "Honest data",
+      "Careful preprocessing and evaluation over headline metrics.",
+      "ice-blue"
+    ],
+    [
+      "Intelligent systems",
+      "Building machine learning and deep learning systems that solve real-world problems.",
+      "rose"
+    ],
+    [
+      "Computer vision",
+      "Transforming visual data into actionable intelligence through detection and recognition.",
+      "butter"
+    ],
+    [
+      "Generative AI",
+      "Developing LLM-powered applications, RAG pipelines, and intelligent AI agents.",
+      "aqua"
+    ],
+    [
+      "Production-ready AI",
+      "Deploying scalable AI solutions through APIs, Docker, and cloud infrastructure.",
+      "periwinkle"
+    ]
   ];
-
   Site.boot(function () {
     var p = d.profile;
     Site.setMeta({
@@ -19,7 +54,7 @@
     });
 
     return [
-      ui.pageHeader({ index: "02", eyebrow: "About", title: "A little about me.", intro: p.headline }),
+      ui.pageHeader({ index: "02", eyebrow: "About", title: "A little about me.", pattern: "glow", intro: p.headline }),
       ui.section("Biography", h("div", { class: "bio" },
         ui.photo({ className: "avatar avatar--portrait", alt: p.name, width: 500, height: 625, lazy: true }),
         h("div", { class: "bio__text" },

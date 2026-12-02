@@ -20,6 +20,12 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 2rem;
+    padding: 2rem;
+    border-radius: var(--radius);
+
+    @include t.up(md) {
+      padding: 3rem;
+    }
   }
 
   &__cta {
@@ -33,7 +39,9 @@
     line-height: 1.1;
 
     &:hover {
-      color: var(--primary);
+      color: inherit; // the sunset panel keeps its own ink
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
 
     @include t.up(md) {
@@ -80,6 +88,53 @@
       gap: 0.25rem;
       font-size: 0.875rem;
       color: var(--muted-foreground);
+
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+  }
+
+  &__inspiration {
+    margin-top: 1.5rem;
+
+    p {
+      color: var(--muted-foreground);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+  }
+
+  &__copyright {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+
+  &__credit {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
 
       &:hover {
         color: var(--foreground);

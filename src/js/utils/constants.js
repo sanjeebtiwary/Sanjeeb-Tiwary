@@ -52,13 +52,13 @@
     },
     // Banner artwork per page, keyed by the index shown in the page header.
     page: {
-      "02": A + "pastel-hero.jpg",
-      "03": A + "highway-survey.jpg",
-      "04": A + "agent-governance.jpg",
-      "05": A + "stroke-laboratory.jpg",
-      "06": A + "legal-documents.jpg",
-      "07": A + "pastel-varanasi.jpg",
-      "08": A + "pastel-algae.jpg",
+      "02": A + "about-banner.jpg",
+      "03": A + "experience-banner.jpg",
+      "04": A + "projects-banner.jpg",
+      "05": A + "research-banner.jpg",
+      "06": A + "writing-banner.jpg",
+      "07": A + "contact-banner.jpg",
+      "08": A + "cv-banner.jpg",
     },
   };
 })(window);

@@ -45,6 +45,9 @@ tests/run.mjs
 - **Styles**: edit `src/scss/**`, then `npm run build:css` (or `npm run watch:css`).
 - **Colours / dark mode**: `src/scss/themes/_light.scss` and `_dark.scss`.
 
+## Credits
+The "On this page" navigation on the project and research pages is a vanilla JS/CSS recreation of the behaviour of [Hook Sidebar by Rare UI](https://www.rareui.com/components/hooksidebar). Rare UI's licence (MIT + Commons Clause, with attribution) asks for a visible link back, which is in the site footer. Keep it, and read their licence before reusing or redistributing the component.
+
 ## Notes
 - Scripts are classic (non-module) so the site also works when opened straight from disk.
 - `index.html` sets `<html data-root="">`, pages set `data-root="../"`; `Site.link()` and `Site.asset()` use it to build correct paths.

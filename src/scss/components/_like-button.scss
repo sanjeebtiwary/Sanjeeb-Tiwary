@@ -1,0 +1,96 @@
+// From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30
+// MIT License, Copyright (c) SalladShooter (SalladShooter)
+//
+// Dark dotted "Like" chip with a heart that wiggles when switched on. Built by
+// ui.likeButton() and used in the project/research page header. Renamed from
+// .like-wrapper/.container/.icon; the wrapper's local --radius was renamed so
+// it no longer overrides the site's --radius. The checkbox is visually hidden
+// (not display:none) so it stays keyboard-focusable.
+.like {
+  --like-radius: 0.35em;
+  --dot-bg: #212121;
+  --dot-color: #313131;
+  --dot-size: 1px;
+  --dot-space: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em;
+  border: 0.1em solid #313131;
+  border-radius: var(--like-radius);
+  background: linear-gradient(90deg, var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center /
+      var(--dot-space) var(--dot-space),
+    linear-gradient(var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center / var(--dot-space)
+      var(--dot-space),
+    var(--dot-color);
+  box-shadow: 0 0 1em 0.5em rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+  text-align: center;
+  cursor: pointer;
+
+  &:has(&__input:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    margin-block: -0.25em;
+    cursor: pointer;
+  }
+
+  &__icon {
+    width: 1.5em;
+    height: 1.5em;
+    margin-left: 0.5em;
+    fill: #fff;
+    transition: opacity 0.3s ease-in-out;
+
+    &--active {
+      display: none;
+      fill: #f52121;
+    }
+  }
+
+  &__text {
+    margin-left: 0.5em;
+    padding: 0.5em;
+    color: #fff;
+    font-weight: bolder;
+  }
+
+  &__input:checked + &__label &__icon--active {
+    display: inline-block;
+    animation: like-wiggle 0.5s ease-in-out;
+  }
+
+  &__input:checked + &__label &__icon--inactive {
+    display: none;
+  }
+}
+
+@keyframes like-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}

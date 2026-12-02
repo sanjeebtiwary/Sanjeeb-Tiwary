@@ -1,0 +1,132 @@
+// Global rules: document defaults, focus, selection, accessibility helpers.
+@use "../abstracts" as t;
+
+:root {
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --input: var(--border);
+  --rule: var(--border);
+  --radius: 0.5rem;
+
+  --font-sans: #{t.$font-sans};
+  --font-mono: #{t.$font-mono};
+  --font-display: #{t.$font-display};
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 4;
+
+  @include t.reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--lilac);
+  color: var(--pastel-ink);
+}
+
+@include t.reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+.sr-only {
+  @extend %visually-hidden;
+}
+
+.skip-link {
+  @extend %visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 70;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    clip: auto;
+    overflow: visible;
+    white-space: normal;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+// Pastel surfaces: ink stays readable in both themes because the tokens flip.
+@each $tone in ("lilac", "mint", "blush", "sky") {
+  .tone-#{$tone} {
+    background: var(--#{$tone});
+    color: var(--pastel-ink);
+  }
+}
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+
+  &--sm {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  &--md {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &--lg {
+    width: 1.75rem;
+    height: 1.75rem;
+    stroke-width: 1.5;
+  }
+
+  &--xl {
+    width: 2rem;
+    height: 2rem;
+  }
+}

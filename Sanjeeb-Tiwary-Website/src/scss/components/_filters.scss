@@ -1,0 +1,58 @@
+@use "../abstracts" as t;
+
+.filters {
+  @include t.container;
+  padding-top: 2rem;
+
+  &__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+
+    & + & {
+      margin-top: 1rem;
+      padding-bottom: 1.25rem;
+    }
+  }
+
+  &__label {
+    margin-right: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  &__status {
+    margin-top: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    .filters__status {
+      margin-top: 0;
+    }
+  }
+
+  // Writing page stacks its two groups with a single shared bottom rule.
+  &--stacked {
+    .filters__group {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .filters__stack {
+      display: grid;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+}

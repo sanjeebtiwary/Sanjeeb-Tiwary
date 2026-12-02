@@ -26,9 +26,13 @@
 // 5. Components
 @use "components/buttons";
 @use "components/navbar";
+@use "components/glow-button";
+@use "components/sky-switch";
+@use "components/patterns";
 @use "components/modal";
 @use "components/cards";
 @use "components/forms";
+@use "components/hook-sidebar";
 @use "components/tags";
 @use "components/filters";
 @use "components/marquee";

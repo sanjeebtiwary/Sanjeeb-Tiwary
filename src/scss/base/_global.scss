@@ -95,7 +95,7 @@ p {
 }
 
 // Pastel surfaces: ink stays readable in both themes because the tokens flip.
-@each $tone in ("lilac", "mint", "blush", "sky") {
+@each $tone in ("lilac", "mint", "blush", "sky", "lavender", "sage", "peach", "ice-blue", "rose", "butter", "aqua", "periwinkle") {
   .tone-#{$tone} {
     background: var(--#{$tone});
     color: var(--pastel-ink);
